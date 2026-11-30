@@ -2,10 +2,7 @@
 
 Build: `make` | Test: `make test` | Clean: `make clean`
 
-## Rules
-- Only the header owner (Leeshin) edits `src/*.h`; announce any change.
-- Each person edits only their own files.
-- Fixed-size strings, day index (not real timestamps), no printf/scanf inside engine modules.
+
 
 | Person | Files |
 |---|---|
