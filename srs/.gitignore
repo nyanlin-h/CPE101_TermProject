@@ -1,0 +1,6 @@
+srs
+test_sm2
+*.o
+*.dat
+*.tmp
+reviews.csv

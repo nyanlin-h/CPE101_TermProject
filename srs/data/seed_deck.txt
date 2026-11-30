@@ -1,0 +1,3 @@
+What does malloc return on failure?|NULL
+What does realloc(NULL, n) behave like?|malloc(n)
+Why not fwrite a struct containing char* pointers?|It saves addresses, not the text
