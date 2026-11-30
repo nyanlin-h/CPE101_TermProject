@@ -2,7 +2,7 @@
 #include <string.h>
 #include "deck.h"
 
-/* TODO (Leeshin): implement with malloc/realloc/free. Stubs compile but do nothing. */
+/* TODO : implement with malloc/realloc/free. Stubs compile but do nothing. */
 Deck *deck_create(void) { return NULL; }
 void  deck_free(Deck *d) { (void)d; }
 int   deck_add(Deck *d, const char *prompt, const char *answer) { (void)d; (void)prompt; (void)answer; return -1; }

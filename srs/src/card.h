@@ -1,6 +1,6 @@
 #ifndef CARD_H
 #define CARD_H
-/* FROZEN INTERFACE - only the header owner (Leeshin) may edit. Announce changes. */
+/* FROZEN INTERFACE - only the header owner should edit. Announce changes. */
 #define TEXT_LEN 256
 
 typedef struct {

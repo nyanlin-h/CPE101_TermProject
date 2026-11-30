@@ -1,7 +1,7 @@
 #ifndef DECK_H
 #define DECK_H
 #include "card.h"
-/* Owner: Leeshin */
+/* Owner:  */
 Deck *deck_create(void);
 void  deck_free(Deck *d);
 int   deck_add(Deck *d, const char *prompt, const char *answer); /* new id, -1 on error */
