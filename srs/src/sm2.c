@@ -21,6 +21,8 @@ int sm2_update(Card *card, int q, int today)
     if (card == NULL || q < 0 || q > 5)
         return -1;
 
+    card->reviews++;
+
     if (q < 3) {
         /* Recall lapse: เริ่มใหม่ ไม่เปลี่ยน EF */
         card->repetitions = 0;

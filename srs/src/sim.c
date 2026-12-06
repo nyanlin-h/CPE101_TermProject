@@ -7,6 +7,9 @@
 #include <math.h>
 #include <time.h>
 #include "sim.h"
+#include "sm2.h"
+#include "queue.h"
+#include "log.h"
 
 // strength: bigger = remembers longer
 static double strength(LearnerType t) {
@@ -66,8 +69,9 @@ void sim_run(LearnerType type, int ncards, int days, const char *logpath) {
 
     int total = 0, total_forgot = 0;
     for (int day = start; day < start + days; day++) {
-        int n = 0;
-        Card **q = queue_build(d, day, &n);
+        Card **q = NULL;
+        int n = build_due_queue(d, day, &q);
+        if (n < 0) n = 0;
         int forgot = 0;
 
         for (int i = 0; i < n; i++) {

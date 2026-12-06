@@ -12,6 +12,7 @@ typedef struct {
     float ease_factor;   /* EF: starts at 2.5, floor 1.3 */
     int   due_day;       /* day index of next review */
     int   lapses;        /* number of times q < 3 */
+    int   reviews;       /* total number of reviews (any q) */
 } Card;
 
 typedef struct {

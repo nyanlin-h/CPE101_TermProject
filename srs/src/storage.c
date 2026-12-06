@@ -13,7 +13,7 @@
 #include "storage.h"
 
 #define STORAGE_MAGIC     0x53524431u   /* "SRD1" */
-#define STORAGE_VERSION   1u
+#define STORAGE_VERSION   2u
 #define STORAGE_MAX_CARDS 1000000       /* sanity limit when reading count */
 #define PATH_MAX_LEN      1024
 
@@ -53,13 +53,14 @@ static void clean_copy(Card *dst, const Card *src)
     dst->ease_factor = src->ease_factor;
     dst->due_day     = src->due_day;
     dst->lapses      = src->lapses;
+    dst->reviews     = src->reviews;
 }
 
 /* Reject cards with impossible values (sign of a corrupted file). */
 static int card_is_valid(const Card *c)
 {
     if (c->id < 0) return 0;
-    if (c->repetitions < 0 || c->interval < 0 || c->lapses < 0) return 0;
+    if (c->repetitions < 0 || c->interval < 0 || c->lapses < 0 || c->reviews < 0) return 0;
     if (!(c->ease_factor >= 1.3f - 1e-4f && c->ease_factor <= 100.0f)) return 0; /* also catches NaN */
     if (memchr(c->prompt, '\0', TEXT_LEN) == NULL) return 0; /* string must end inside the array */
     if (memchr(c->answer, '\0', TEXT_LEN) == NULL) return 0;

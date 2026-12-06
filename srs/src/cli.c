@@ -7,6 +7,9 @@
 #include <string.h>
 #include "cli.h"
 #include "sim.h"
+#include "sm2.h"
+#include "queue.h"
+#include "log.h"
 
 #define LOG_FILE "reviews.csv"
 
@@ -34,9 +37,9 @@ static int read_int(const char *msg, int lo, int hi, int def) {
 }
 
 static void review_session(Deck *d, int today) {
-    int n = 0;
-    Card **q = queue_build(d, today, &n);
-    if (!q || n == 0) {
+    Card **q = NULL;
+    int n = build_due_queue(d, today, &q);
+    if (n <= 0 || !q) {
         printf("No cards due today.\n");
         free(q);
         return;
@@ -79,7 +82,7 @@ static void add_card(Deck *d) {
     else printf("Added card id %d.\n", id);
 }
 
-static void run_sim() {
+static void run_sim(void) {
     printf("Learner type: 1 = good, 2 = hard, 3 = erratic\n");
     int t = read_int("Type: ", 1, 3, 1);
     int days = read_int("Days (1-365): ", 1, 365, 30);

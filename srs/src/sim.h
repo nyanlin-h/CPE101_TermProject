@@ -2,7 +2,7 @@
 // 69070503483
 #ifndef SIM_H
 #define SIM_H
-#include "interfaces_assumed.h"
+#include "deck.h"
 
 typedef enum { LEARNER_GOOD, LEARNER_HARD, LEARNER_ERRATIC } LearnerType;
 
