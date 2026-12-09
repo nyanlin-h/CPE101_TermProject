@@ -3,10 +3,6 @@
  * Author  : Jack (Binary Memory QA)
  * Purpose : Tests for storage.c - save/load round trip, missing file,
  *           corrupted file, truncated file, backup recovery.
- *
- * Build & run (from the srs folder):
- *   gcc -std=c99 -Wall -Wextra -g -fsanitize=address,undefined -o test_storage tests/test_storage.c src/storage.c
- *   ./test_storage
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -39,6 +35,7 @@ static Deck *make_deck(int n)
         c->ease_factor = 2.5f - 0.1f * (float)i;
         c->due_day     = 10 + i;
         c->lapses      = i % 2;
+        c->reviews     = i + 2;
     }
     d->count   = n;
     d->next_id = n + 1;
@@ -65,7 +62,8 @@ static int decks_equal(const Deck *a, const Deck *b)
         const Card *x = &a->cards[i], *y = &b->cards[i];
         if (x->id != y->id || strcmp(x->prompt, y->prompt) || strcmp(x->answer, y->answer) ||
             x->repetitions != y->repetitions || x->interval != y->interval ||
-            x->ease_factor != y->ease_factor || x->due_day != y->due_day || x->lapses != y->lapses)
+            x->ease_factor != y->ease_factor || x->due_day != y->due_day ||
+            x->lapses != y->lapses || x->reviews != y->reviews)
             return 0;
     }
     return 1;

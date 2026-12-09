@@ -1,0 +1,10 @@
+srs
+srs.exe
+test_*
+*.exe
+*.o
+*.dat
+*.bak
+*.tmp
+reviews.csv
+sim_reviews.csv
