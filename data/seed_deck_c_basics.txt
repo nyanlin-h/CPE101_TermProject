@@ -1,0 +1,56 @@
+# CPE101 Module 1-1: C environment, compiler, data types and I/O
+# Format: question|answer  (one card per line)
+
+# --- Environment and compiler ---
+What is a programming environment?|The set of tools used to write, compile and run programs: editor/IDE, compiler, debugger
+What are the three main components of a C environment?|Text editor or IDE, compiler, debugger
+What does IDE stand for?|Integrated Development Environment
+What does a compiler do?|Translates human-readable source code (.c) into machine code / an executable
+What is the file extension of a C source file?|.c
+Name the four stages of C compilation in order.|Preprocessing, compilation, assembly, linking
+What does the preprocessor handle?|Directives starting with # (#include, #define, #ifdef): includes headers, expands macros, removes comments
+What does #define PI 3.14 do?|The preprocessor replaces every PI in the code with 3.14 (a macro)
+What does #include <stdio.h> do?|Inserts the standard I/O header so functions like printf and scanf can be used
+Which file does each stage output: preprocessing, compilation, assembly?|Preprocessing: .i, compilation: .s (assembly code), assembly: .o (object file)
+What does the compilation stage (not the whole pipeline) produce?|Assembly code for the target machine (.s file)
+What does the assembler produce?|An object file (.o / .obj) with machine code that is not yet executable
+What does the linker do?|Combines object files and libraries (e.g. stdio) into one executable and resolves references between them
+Which command compiles hello.c into an executable named hello?|gcc hello.c -o hello
+What does the executable look like on Windows vs Linux/macOS?|Windows: hello.exe. Linux/macOS: a file without extension, run as ./hello
+What does main() represent?|The starting point of program execution
+What does return 0; in main() signify?|The program completed successfully
+
+# --- Errors ---
+What is a syntax error?|A mistake in C grammar, such as a missing semicolon; the compiler reports it and no executable is built
+What is a linker error?|Missing function or library definition, e.g. undefined symbols or no main() found
+What is a runtime error?|A crash that happens after the program has compiled successfully
+What is a logical (semantic) error?|The program compiles and runs but gives wrong output because the logic is wrong
+What happens if you write prinf("Hi"); instead of printf?|The function is not declared/defined, so the compiler or linker reports an error; fix the typo
+
+# --- Data types ---
+Why is C called a statically typed language?|Every variable must be declared with a type before it is used
+How do you declare an integer variable named age?|int age;
+What are the typical sizes of int, float, double, char and long?|int 4, float 4, double 8, char 1, long 8 bytes (platform dependent)
+Does C have a built-in string data type?|No; a string is a char array ending with the null character '\0'
+How do you initialize a char variable grade with the letter B?|char grade = 'B'; (single quotes for char, double quotes for strings)
+What does char c = 66; printf("%c", c); print?|B (66 is the ASCII code of 'B')
+
+# --- Format specifiers ---
+Format specifier for int?|%d
+Format specifier for float?|%f
+Format specifier for double in scanf?|%lf (printf accepts %f or %lf for double)
+Format specifier for char?|%c
+Format specifier for a string?|%s
+Format specifier for long?|%ld
+What does printf("%d + %d = %d", 3, 4, 3 + 4); print?|3 + 4 = 7
+
+# --- Input and output ---
+Write the printf that prints "Your age is 18" for int age = 18.|printf("Your age is %d\n", age);
+What is the basic syntax of scanf?|scanf("format_string", &var1, &var2, ...);
+What is wrong with: int age; scanf("%d", age);|The & is missing; it should be scanf("%d", &age);
+For which type is & not needed in scanf?|char arrays (strings), because the array name already gives its address
+Why write scanf(" %c", &grade) with a space before %c?|The space skips leftover whitespace/newline in the input buffer so the real character is read
+If the user types "John Doe", what does scanf("%s", name) store?|Only "John"; %s stops reading at whitespace
+What happens if scanf("%s", input) reads more characters than char input[5] can hold?|Buffer overflow (undefined behavior)
+What happens with printf("%d", 12.5); ?|Mismatched format specifier: undefined behavior, prints garbage instead of 12.5
+List three common input/output mistakes in C.|Forgetting & in scanf, mismatched format specifiers, not handling spaces/newlines with char or string input
